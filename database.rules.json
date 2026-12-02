@@ -59,6 +59,12 @@
         ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid"
       }
+    },
+    "companyCodes": {
+      ".read": true,
+      "$code": {
+        ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+      }
     }
   }
 }
